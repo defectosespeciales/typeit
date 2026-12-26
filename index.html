@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!-- Type-it — © DFX 2026 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Type-it · Think it. Type it. See it.</title>
+  <meta name="description" content="Free tool to set titles for zines and posters with hand-cut alphabets. Type, mix alphabets, mess it up and download a transparent PNG. It runs in your browser.">
+  <meta name="author" content="DFX · defectosespeciales.com">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://defectosespeciales.github.io/typeit/">
+  <link rel="alternate" hreflang="en" href="https://defectosespeciales.github.io/typeit/?lang=en">
+  <link rel="alternate" hreflang="es" href="https://defectosespeciales.github.io/typeit/?lang=es">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Type-it">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:url" content="https://defectosespeciales.github.io/typeit/">
+  <meta property="og:title" content="Type-it · Think it. Type it. See it.">
+  <meta property="og:description" content="Set titles for zines and posters with hand-cut alphabets and download a transparent PNG.">
+  <meta property="og:image" content="https://defectosespeciales.github.io/typeit/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Type-it logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icono.png">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1><img class="logo" src="assets/typeit.png" alt="Type-it" width="800" height="184"></h1>
+    <p class="claim" lang="en">Think it. Type it. See it.</p>
+    <div class="lang" role="group" data-i18n-aria="lang.label">
+      <button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="es" lang="es">ES</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="ver">
+      <div class="escribir">
+        <label for="texto" data-i18n="title.label">Your title</label>
+        <textarea id="texto" rows="3" spellcheck="false" autocapitalize="characters" aria-describedby="ayudaTexto"></textarea>
+        <p class="hint" id="ayudaTexto" data-i18n="title.hint">Press Enter to start a new line.</p>
+      </div>
+
+      <div class="mesa" id="mesa">
+        <canvas id="lienzo" tabindex="0" role="img" data-i18n-aria="preview.aria"></canvas>
+        <div id="marco" class="marco" hidden></div>
+        <p id="vacio" class="vacio" data-i18n="preview.empty" hidden>Type something to see it here.</p>
+      </div>
+
+      <div id="pieza" class="pieza" role="group" hidden>
+        <div class="fila">
+          <b id="piezaNombre"></b>
+          <button type="button" id="piezaCerrar" class="link" data-i18n="piece.close">Done</button>
+        </div>
+        <div class="controles">
+          <label for="piezaAlf"><span data-i18n="piece.alf">Alphabet</span><select id="piezaAlf"></select></label>
+          <label for="piezaGiro"><span data-i18n="piece.giro">Tilt</span><output for="piezaGiro"></output><input type="range" id="piezaGiro" min="-45" max="45" step="1"></label>
+          <label for="piezaTamano"><span data-i18n="piece.tamano">Size</span><output for="piezaTamano"></output><input type="range" id="piezaTamano" min="40" max="250" step="5"></label>
+          <label for="piezaSube"><span data-i18n="piece.sube">Raise</span><output for="piezaSube"></output><input type="range" id="piezaSube" min="-80" max="80" step="2"></label>
+        </div>
+        <button type="button" id="piezaQuitar" class="link" data-i18n="piece.reset">Undo changes to this letter</button>
+      </div>
+
+      <div class="acciones">
+        <button type="button" id="descargar" class="btn primary" data-i18n="download">DOWNLOAD PNG</button>
+        <button type="button" id="barajar" class="btn" data-i18n="shuffle">Shuffle</button>
+        <button type="button" id="deshacer" class="btn" data-i18n="undo">Undo</button>
+        <button type="button" id="reset" class="link danger" data-i18n="reset">Reset all</button>
+      </div>
+      <p id="medidas" class="medidas"></p>
+      <p class="hint" data-i18n="preview.hint">Tap a letter to adjust only that one.</p>
+      <ul id="avisos" class="avisos" role="status"></ul>
+      <p id="estado" class="estado" role="status"></p>
+    </section>
+
+    <section class="ajustes">
+      <fieldset>
+        <legend data-i18n="alf.label">Alphabets</legend>
+        <div class="fila">
+          <div class="opciones" id="modo">
+            <label><input type="radio" name="modo" value="uno"><span data-i18n="alf.one">One</span></label>
+            <label><input type="radio" name="modo" value="varios"><span data-i18n="alf.mix">Mix several</span></label>
+          </div>
+          <button type="button" id="todos" class="link" data-i18n="alf.all">Select all</button>
+        </div>
+        <label for="mezcla" id="filaMezcla" class="mezcla"><span data-i18n="mix.label">Change alphabet</span>
+          <select id="mezcla">
+            <option value="letra" data-i18n="mix.letra">every letter</option>
+            <option value="palabra" data-i18n="mix.palabra">every word</option>
+            <option value="linea" data-i18n="mix.linea">every line</option>
+          </select>
+        </label>
+        <div id="alfabetos" class="alfabetos"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="adj.label">Size and spacing</legend>
+        <div class="controles" id="ctlTamano"></div>
+        <div class="opciones" id="alinear" role="group" data-i18n-aria="adj.alinear">
+          <label><input type="radio" name="alinear" value="izquierda"><span data-i18n="adj.izquierda">Left</span></label>
+          <label><input type="radio" name="alinear" value="centro"><span data-i18n="adj.centro">Centre</span></label>
+          <label><input type="radio" name="alinear" value="derecha"><span data-i18n="adj.derecha">Right</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="mess.label">Disorder</legend>
+        <div class="controles" id="ctlDesorden"></div>
+      </fieldset>
+    </section>
+  </main>
+
+  <footer class="foot">© DFX 2026</footer>
+
+  <script src="datos/indice.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/componer.js"></script>
+  <script src="js/piezas.js"></script>
+  <script src="js/export.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

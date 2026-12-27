@@ -10,7 +10,7 @@ A title setter for zines and posters, made with hand-cut alphabets. Type a title
 
 It runs **entirely in the browser**, with no server: download the repository and open `index.html`. The interface is in English and Spanish.
 
-- 33 alphabets with letters, Ñ, accents, Ü, numbers and ¡ ! ¿ ? & .
+- 35 alphabets with letters, Ñ, accents, Ü, numbers and ¡ ! ¿ ? & . , : -
 - One alphabet, or several mixed by letter, word or line.
 - Letter height, spacing between letters, words and lines, and alignment.
 - Disorder: tilt, up and down, uneven size. **Shuffle** deals it all again.
@@ -29,7 +29,7 @@ Compositor de títulos para fanzines y carteles, hecho con alfabetos recortados 
 
 Funciona **entero en el navegador**, sin servidor: descarga el repositorio y abre `index.html`. La interfaz está en inglés y español.
 
-- 33 alfabetos con letras, Ñ, tildes, Ü, números y ¡ ! ¿ ? & .
+- 35 alfabetos con letras, Ñ, tildes, Ü, números y ¡ ! ¿ ? & . , : -
 - Un solo alfabeto, o varios mezclados por letra, palabra o línea.
 - Altura de letra, espacio entre letras, palabras y líneas, y alineación.
 - Desorden: giro, sube y baja, tamaño desigual. **Barajar** lo reparte de nuevo.

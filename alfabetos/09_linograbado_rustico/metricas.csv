@@ -48,4 +48,7 @@ signos/interrogacion_abre.png,¿,176,215,209,205,-4,184
 signos/interrogacion_cierra.png,?,185,212,188,165,1,183
 signos/ampersand.png,&,190,219,211,206,-4,193
 signos/punto.png,.,69,68,63,58,-3,75
+signos/coma.png,",",66,110,61,58,-6,77
+signos/dos_puntos.png,:,65,158,155,152,-6,76
+signos/guion.png,-,94,49,99,97,-6,105
 ,espacio,,,,,,77

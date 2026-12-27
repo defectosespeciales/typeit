@@ -3,7 +3,7 @@
 """Convierte las carpetas de alfabetos/ en los archivos que lee la aplicación (datos/).
 
     python3 tools/construir.py              # todos
-    python3 tools/construir.py 33_mi_nuevo  # solo ese (el índice se rehace siempre)
+    python3 tools/construir.py 35_mi_nuevo  # solo ese (el índice se rehace siempre)
     python3 tools/construir.py --comprobar  # revisa sin escribir nada
 
 Un alfabeto incompleto se admite y se avisa de lo que falta. Un error en las
@@ -16,7 +16,7 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 ALFABETOS, DATOS = RAIZ / 'alfabetos', RAIZ / 'datos'
-COMPLETO = 'AÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚÜVWXYZ0123456789¡!¿?&.'
+COMPLETO = 'AÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚÜVWXYZ0123456789¡!¿?&.,:-'
 MUESTRA = 'TYPE'
 
 

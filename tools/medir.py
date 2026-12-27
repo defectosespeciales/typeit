@@ -2,8 +2,8 @@
 # Type-it — © DFX 2026
 """Mide las piezas de un alfabeto nuevo y escribe su metricas.csv.
 
-    python3 tools/medir.py 33_mi_nuevo            # mide y crea metricas.csv
-    python3 tools/medir.py 33_mi_nuevo --hoja x.png  # y dibuja una hoja para revisarlo
+    python3 tools/medir.py 35_mi_nuevo            # mide y crea metricas.csv
+    python3 tools/medir.py 35_mi_nuevo --hoja x.png  # y dibuja una hoja para revisarlo
 
 La medida es automática: mira siempre la hoja. En ella la línea roja es la base,
 la azul la altura y las marcas rosas el hueco que ocupa cada pieza. Si alguna
@@ -25,7 +25,7 @@ ESPECIALES = {'A_tilde': 'Á', 'E_tilde': 'É', 'I_tilde': 'Í', 'O_tilde': 'Ó'
               'punto_y_coma': ';', 'guion': '-', 'comillas': '"', 'apostrofo': "'", 'barra': '/',
               'parentesis_abre': '(', 'parentesis_cierra': ')', 'mas': '+', 'arroba': '@', 'almohadilla': '#',
               'euro': '€', 'C_cedilla': 'Ç'}
-ORDEN = 'AÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚÜVWXYZ0123456789¡!¿?&.'
+ORDEN = 'AÁBCDEÉFGHIÍJKLMNÑOÓPQRSTUÚÜVWXYZ0123456789¡!¿?&.,:-'
 REDONDAS = set('CGJOQSU035689&¿')
 RECTAS = 'EFHILMNTXZ'
 CAMPOS = 'archivo caracter ancho alto linea_base altura inicio_x avance'.split()
@@ -133,6 +133,16 @@ def main():
         letra = unicodedata.normalize('NFD', c)[0]
         if letra != c and letra in M:
             acentuada(M[c], M[letra], ims[c], ims[letra])
+    # La coma cuelga de la base y el guion flota: no se apoyan en ella como las letras
+    alto = float(np.median([M[c]['alto'] for c in RECTAS if c in M] or [m['alto'] for m in M.values()]))
+    if ',' in M and '.' in M and M['.']['alto'] < M[',']['alto']:
+        sube = M[',']['alto'] - M['.']['alto']
+        M[',']['base'] -= sube
+        M[',']['alto'] -= sube
+    if '-' in M:
+        baja = round(.37 * alto - M['-']['alto'] / 2)
+        M['-']['base'] += baja
+        M['-']['alto'] += baja
     correcciones = carpeta / 'correcciones.json'
     for clave, v in (json.loads(correcciones.read_text(encoding='utf-8')) if correcciones.exists() else {}).items():
         c = next((c for c, r in ruta.items() if r == clave + '.png'), None)

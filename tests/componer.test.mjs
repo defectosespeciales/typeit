@@ -13,7 +13,7 @@ const letras = (c) => c.piezas.map((p) => p.car).join('');
 test('todos los alfabetos escriben los títulos en español', () => {
   for (const id of todos) {
     const a = TI.ALFABETOS.find((x) => x.id === id);
-    for (const texto of ['¡PINGÜINO Y\nCIGÜEÑA!', '¿QUÉ AÑO?', 'ÁÉÍÓÚ & 0123456789.']) {
+    for (const texto of ['¡PINGÜINO Y\nCIGÜEÑA!', '¿QUÉ AÑO?', 'ÁÉÍÓÚ & 0123456789.', 'SÍ, NO: E-I']) {
       if ([...texto].some((c) => /\S/.test(c) && !a.piezas[c])) continue; // alfabeto incompleto
       const c = poner(texto, { elegidos: [id] });
       assert.equal(letras(c), texto.replace(/\s/g, ''), id);
@@ -26,6 +26,13 @@ test('sin desorden, las rectas de una línea comparten base', () => {
     const a = TI.ALFABETOS.find((x) => x.id === id);
     const bases = poner('HEFTI', { elegidos: [id] }).piezas.map((p) => p.y + (a.piezas[p.car][2] - p.py) * p.k);
     assert.ok(Math.max(...bases) - Math.min(...bases) < 1e-6, id);
+  }
+});
+test('la coma cuelga de la base y el guion flota sobre ella', () => {
+  for (const a of TI.ALFABETOS) {
+    const [, h, base] = a.piezas[','], [, hg, bg] = a.piezas['-'];
+    assert.ok(h > base, `${a.id}: coma`);
+    assert.ok(bg - hg / 2 > a.cap * 0.2 && bg - hg / 2 < a.cap * 0.6, `${a.id}: guion`);
   }
 });
 test('minúsculas, alineación y caja', () => {

@@ -75,3 +75,9 @@ test('retoques', () => {
   const p = c.piezas[0];
   assert.equal(TI.piezaEn(c.piezas, p.x, p.y).pos, 0);
 });
+test('desplazar una letra no mueve a las demás', () => {
+  const xs = (c) => c.piezas.map((p) => p.x);
+  const a = xs(poner('ABC')), b = xs(poner('ABC', {}, { 1: { desplaza: -0.2 } }));
+  assert.deepEqual([b[0], b[2]], [a[0], a[2]]);
+  assert.ok(Math.abs(b[1] - a[1] + 0.2 * base.alto) < 1e-6);
+});

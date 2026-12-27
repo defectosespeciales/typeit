@@ -3,7 +3,7 @@
 Cada alfabeto es una carpeta con PNG de fondo transparente, recortados:
 
 ```
-22_nombre_del_alfabeto/      minúsculas sin tilde, números y _ ; el número da el orden
+33_nombre_del_alfabeto/      minúsculas sin tilde, números y _ ; el número da el orden
   alfabeto.json              {"es": "Nombre", "en": "Name"}
   letras/                    A.png … Z.png, A_tilde, E_tilde, I_tilde, O_tilde, U_tilde, U_dieresis, N_tilde
   numeros/                   0.png … 9.png
@@ -19,8 +19,8 @@ También se admiten otros signos: `coma`, `punto_y_coma`, `dos_puntos`, `guion`,
 
 ```
 pip install -r tools/requirements.txt
-python3 tools/medir.py 22_nombre_del_alfabeto --hoja revision.png
-python3 tools/construir.py 22_nombre_del_alfabeto
+python3 tools/medir.py 33_nombre_del_alfabeto --hoja revision.png
+python3 tools/construir.py 33_nombre_del_alfabeto
 npm test
 ```
 
@@ -30,7 +30,7 @@ npm test
 3. Si las letras quedan muy separadas o muy juntas, cambia `--hueco` (0.07 por defecto; 0.02 va bien con letras muy ornamentadas).
 4. `construir.py` revisa las medidas y lo incorpora a la aplicación.
 
-Las medidas de los alfabetos 00 a 21 ya están revisadas, algunas a mano: no las rehagas con `medir.py`.
+Las medidas de los alfabetos 00 a 32 ya están revisadas, algunas a mano: no las rehagas con `medir.py`.
 
 ## Medidas de metricas.csv
 

@@ -2,8 +2,8 @@
 # Type-it — © DFX 2026
 """Mide las piezas de un alfabeto nuevo y escribe su metricas.csv.
 
-    python3 tools/medir.py 22_mi_nuevo            # mide y crea metricas.csv
-    python3 tools/medir.py 22_mi_nuevo --hoja x.png  # y dibuja una hoja para revisarlo
+    python3 tools/medir.py 33_mi_nuevo            # mide y crea metricas.csv
+    python3 tools/medir.py 33_mi_nuevo --hoja x.png  # y dibuja una hoja para revisarlo
 
 La medida es automática: mira siempre la hoja. En ella la línea roja es la base,
 la azul la altura y las marcas rosas el hueco que ocupa cada pieza. Si alguna

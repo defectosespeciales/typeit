@@ -38,7 +38,7 @@
    * alfabetos todos los disponibles (datos/indice.js)
    * o         { elegidos, mezcla: letra|palabra|linea, alto, letras, palabras, interlineado,
    *             alinear, giro, baile, tamano, semilla }
-   * retoques  { posición en el texto: { alf, giro, tamano, sube } }
+   * retoques  { posición en el texto: { alf, giro, tamano, sube, desplaza } }
    *
    * Devuelve las piezas en píxeles de salida, con el origen en la esquina de la caja.
    */
@@ -84,7 +84,7 @@
           pos, car, alf: alf.id, w, h, k,
           // punto sobre el que gira: el centro de la letra
           px: ini + avance / 2, py: base - altura / 2,
-          x: x + (avance * k) / 2,
+          x: x + (avance * k) / 2 + (r.desplaza || 0) * o.alto, // sin mover a las demás
           y: -(altura * k) / 2 + desorden(4, o.baile) * o.alto - (r.sube || 0) * o.alto,
           giro: desorden(3, o.giro) + (r.giro || 0)
         });

@@ -14,7 +14,7 @@ It runs **entirely in the browser**, with no server: download the repository and
 - One alphabet, or several mixed by letter, word or line.
 - Letter height, spacing between letters, words and lines, and alignment.
 - Disorder: tilt, up and down, uneven size. **Shuffle** deals it all again.
-- Tap a letter to change only that one: alphabet, tilt, size and height.
+- Tap a letter to change only that one: alphabet, tilt, size, height and sideways shift.
 - It tells you when a character has no piece, or when an alphabet is being enlarged beyond its real size.
 
 To add an alphabet, see [alfabetos/LEEME.md](alfabetos/LEEME.md) (in Spanish).
@@ -33,7 +33,7 @@ Funciona **entero en el navegador**, sin servidor: descarga el repositorio y abr
 - Un solo alfabeto, o varios mezclados por letra, palabra o línea.
 - Altura de letra, espacio entre letras, palabras y líneas, y alineación.
 - Desorden: giro, sube y baja, tamaño desigual. **Barajar** lo reparte de nuevo.
-- Toca una letra para cambiar solo esa: alfabeto, giro, tamaño y altura.
+- Toca una letra para cambiar solo esa: alfabeto, giro, tamaño, altura y desplazamiento a los lados.
 - Avisa si un carácter no tiene pieza o si un alfabeto se amplía por encima de su tamaño real.
 
 ### Cómo está organizado

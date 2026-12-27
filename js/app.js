@@ -34,7 +34,8 @@ window.TI = window.TI || {};
   const PIEZA = [
     ['giro', 'piezaGiro', 1, 0, (v) => `${num(v)}°`],
     ['tamano', 'piezaTamano', 100, 1, (v) => `${num(v)} %`],
-    ['sube', 'piezaSube', 100, 0, (v) => `${num(v)} %`]
+    ['sube', 'piezaSube', 100, 0, (v) => `${num(v)} %`],
+    ['desplaza', 'piezaDesplaza', 100, 0, (v) => `${num(v)} %`]
   ];
   const num = (v, d = 0) => v.toLocaleString(TI.i18n.idioma, { maximumFractionDigits: d });
 
